@@ -1,0 +1,603 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lunar Mortar', sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+    overflow-x: hidden;
+    height: 100vh; /* Single page height initially */
+    overflow-y: hidden; /* No scrolling initially */
+    position: relative;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+body.expanded {
+    height: auto;
+    overflow-y: auto;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Main title */
+.main-title {
+    font-size: 4rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 60px 0 40px;
+    color: #2c2c2c;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Lunar Mortar', cursive;
+}
+
+@keyframes titleGlow {
+    0% { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); }
+    100% { text-shadow: 2px 2px 8px rgba(139, 139, 139, 0.3); }
+}
+
+/* Memories button */
+.memories-btn {
+    display: block;
+    margin: 0 auto 60px;
+    padding: 20px 40px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: 'Lunar Mortar', cursive;
+    background: linear-gradient(135deg, #e8b4cb, #f0c6d2, #c0c0c0);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(232, 180, 203, 0.4), 0 0 30px rgba(192, 192, 192, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.memories-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(232, 180, 203, 0.5), 0 0 40px rgba(192, 192, 192, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #f0c6d2, #e8b4cb, #d0d0d0);
+}
+
+.memories-btn:active {
+    transform: translateY(-1px);
+}
+
+.memories-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.memories-btn:hover::before {
+    left: 100%;
+}
+
+/* Timeline */
+.timeline {
+    display: none;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.loading-message {
+    text-align: center;
+    color: #888;
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-bottom: 30px;
+    padding: 15px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.loading-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline.show {
+    display: block;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.timeline-item {
+    margin: 40px 0;
+    opacity: 0;
+    transform: translate3d(-50px, 0, 0);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform, opacity;
+    contain: layout style paint;
+}
+
+.timeline-item.show {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.timeline-content {
+    background: rgba(250, 240, 245, 0.9);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 2px solid #8b7355;
+    text-align: center;
+    position: relative;
+}
+
+.timeline-content h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #2c2c2c;
+}
+
+.timeline-img {
+    width: 100%;
+    max-width: 400px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+    contain: layout style paint;
+}
+
+.timeline-img:hover {
+    transform: scale3d(1.05, 1.05, 1);
+}
+
+/* Final message */
+.final-message {
+    text-align: center;
+    margin: 60px 0;
+    padding: 40px;
+    background: linear-gradient(135deg, #e8b4cb, #f0c6d2, #c0c0c0);
+    color: white;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(232, 180, 203, 0.4), 0 0 40px rgba(192, 192, 192, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    animation: pulse 2s ease-in-out infinite;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    display: none; /* Hidden initially */
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.final-message h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.final-message p {
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+/* Background stars */
+.stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 300vh; /* Cover entire scrollable area */
+    pointer-events: none;
+    z-index: 1;
+    contain: layout style paint;
+}
+
+.star {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #c0c0c0;
+    border: 2px solid #a0a0a0;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: starGlow 3s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+@keyframes starGlow {
+    0%, 100% { 
+        opacity: 0.7;
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Silver sparkles */
+.sparkles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 300vh; /* Cover entire scrollable area */
+    pointer-events: none;
+    z-index: 2;
+    contain: layout style paint;
+}
+
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #c0c0c0;
+    border-radius: 50%;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+/* Falling stars */
+.falling-star {
+    position: absolute;
+    background: #ffffff;
+    border: 1px solid #c0c0c0;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: fallingStar 4s linear forwards;
+    box-shadow: 0 0 10px rgba(192, 192, 192, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
+    filter: drop-shadow(0 0 8px rgba(192, 192, 192, 0.9));
+    will-change: transform, opacity;
+    transform: translateZ(0);
+}
+
+@keyframes fallingStar {
+    0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(0, calc(100vh + 50px), 0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% { 
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% { 
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Character placeholders */
+.character {
+    position: fixed;
+    z-index: 5;
+    opacity: 0.9;
+    transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    will-change: transform;
+    contain: layout style paint;
+}
+
+.character:hover {
+    transform: scale3d(1.1, 1.1, 1);
+}
+
+.character-1 {
+    top: 10%;
+    left: 2%;
+}
+
+.character-2 {
+    bottom: 0;
+    left: 5%;
+}
+
+.character-3 {
+    bottom: 0;
+    right: 5%;
+}
+
+.character-img {
+    width: 250px;
+    height: 250px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+/* Bear placeholders */
+.bear-placeholder {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    border: 3px solid #8b7355;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.bear-placeholder:hover {
+    transform: scale(1.1);
+}
+
+.ice-bear {
+    background: linear-gradient(135deg, #ffffff, #f0f8ff);
+}
+
+.panda {
+    background: linear-gradient(135deg, #ffffff, #f5f5f5);
+}
+
+.grizzly {
+    background: linear-gradient(135deg, #d2b48c, #deb887);
+}
+
+/* Mute/Unmute Button */
+.mute-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #696969;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    display: none; /* Hidden initially */
+    align-items: center;
+    gap: 8px;
+    font-family: 'Lunar Mortar', cursive;
+    font-size: 0.9rem;
+    font-weight: 400;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.mute-button:hover {
+    background: #5a5a5a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.mute-button.show {
+    display: flex;
+}
+
+.speaker-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mute-button.muted .speaker-icon svg {
+    opacity: 0.5;
+}
+
+.mute-button.muted .speaker-icon::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 24px;
+    background: #ff6b6b;
+    transform: rotate(45deg);
+    margin-left: -10px;
+}
+
+.mute-text {
+    white-space: nowrap;
+}
+
+/* Responsive design for mute button */
+@media (max-width: 768px) {
+    .mute-button {
+        top: 15px;
+        right: 15px;
+        padding: 10px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .mute-text {
+        display: none; /* Hide text on mobile, show only icon */
+    }
+}
+
+/* Watermark */
+.watermark {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    color: #a0a0a0;
+    font-family: 'Lunar Mortar', cursive;
+    font-size: 1.1rem;
+    font-weight: 300;
+    z-index: 1;
+    opacity: 0.7;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Responsive design for watermark */
+@media (max-width: 768px) {
+    .watermark {
+        top: 70px;
+        right: 15px;
+        font-size: 1rem;
+    }
+}
+
+/* Confetti */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ffffff;
+    border: 1px solid #c0c0c0;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: confettiFall 3s linear forwards;
+    box-shadow: 0 0 8px rgba(192, 192, 192, 0.8);
+}
+
+.confetti:nth-child(odd) {
+    background: #c0c0c0;
+    border: 1px solid #ffffff;
+}
+
+.confetti:nth-child(3n) {
+    background: #ffffff;
+    border: 1px solid #c0c0c0;
+}
+
+.confetti:nth-child(4n) {
+    background: #c0c0c0;
+    border: 1px solid #ffffff;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.5rem;
+        margin: 40px 0 30px;
+    }
+    
+    .memories-btn {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+    }
+    
+    .timeline-content {
+        padding: 20px;
+        margin: 0 10px;
+    }
+    
+    .timeline-content h3 {
+        font-size: 1.4rem;
+    }
+    
+    .timeline-img {
+        height: 200px;
+        max-width: 300px;
+    }
+    
+    .final-message {
+        margin: 40px 10px;
+        padding: 30px 20px;
+    }
+    
+    .final-message h2 {
+        font-size: 2rem;
+    }
+    
+    .final-message p {
+        font-size: 1.2rem;
+    }
+    
+    .character-img {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .star {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2rem;
+        margin: 30px 0 20px;
+    }
+    
+    .memories-btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+    
+    .timeline-content h3 {
+        font-size: 1.2rem;
+    }
+    
+    .timeline-img {
+        height: 150px;
+        max-width: 250px;
+    }
+    
+    .final-message h2 {
+        font-size: 1.6rem;
+    }
+    
+    .final-message p {
+        font-size: 1rem;
+    }
+}

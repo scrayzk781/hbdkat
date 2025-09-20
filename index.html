@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Kat! 🎉</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="kat favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="kat favicon.png">
+    <link rel="shortcut icon" href="kat favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lunar+Mortar:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background stars and sparkles -->
+    <div class="stars-container"></div>
+    <div class="sparkles-container"></div>
+    
+    <!-- Character images -->
+    <div class="character character-1">
+        <img src="images/WhatsApp_Image_2025-09-18_at_09.52.23_08b4fd9f-removebg-preview.png" alt="Character" class="character-img">
+    </div>
+    <div class="character character-2">
+        <img src="images/WhatsApp_Image_2025-09-18_at_09.52.23_16256a87-removebg-preview.png" alt="Character" class="character-img">
+    </div>
+    <div class="character character-3">
+        <img src="images/WhatsApp_Image_2025-09-18_at_09.52.23_dcc27157-removebg-preview.png" alt="Character" class="character-img">
+    </div>
+    
+    <!-- Main content -->
+    <div class="container">
+        <h1 class="main-title">Happy Birthday Kat</h1>
+        <button class="memories-btn" id="memoriesBtn">Click for memories 💖</button>
+        
+        <!-- Timeline (hidden initially) -->
+        <div class="timeline" id="timeline">
+            <div class="loading-message" id="loadingMessage">
+                please wait for it to load a bit- idk why its so slow haha-
+            </div>
+            <div class="timeline-item" data-year="2015">
+                <div class="timeline-content">
+                    <h3>2015 - Year 1</h3>
+                    <img src="memories/2015/2015.jpg" alt="2015 memories" class="timeline-img">
+                </div>
+            </div>
+            <div class="timeline-item" data-year="2016">
+                <div class="timeline-content">
+                    <h3>2016 - Year 2</h3>
+                    <img src="memories/2016/2016.jpg" alt="2016 memories" class="timeline-img">
+                </div>
+            </div>
+            <div class="timeline-item" data-year="2017">
+                <div class="timeline-content">
+                    <h3>2017 - Year 3</h3>
+                    <img src="memories/2017/2017.jpg" alt="2017 memories" class="timeline-img">
+                </div>
+            </div>
+            <div class="timeline-item" data-year="2018">
+                <div class="timeline-content">
+                    <h3>2018 - Year 4</h3>
+                    <img src="memories/2018/2018.jpg" alt="2018 memories" class="timeline-img">
+                </div>
+            </div>
+            <div class="timeline-item" data-year="2019">
+                <div class="timeline-content">
+                    <h3>2019 - Year 5</h3>
+                    <img src="memories/2019/2019.jpg" alt="2019 memories" class="timeline-img">
+                </div>
+            </div>
+            <div class="timeline-item" data-year="2020">
+                <div class="timeline-content">
+                    <h3>2020 - Year 6</h3>
+                    <img src="memories/2020/2020.jpg" alt="2020 memories" class="timeline-img">
+                </div>
+            </div>
+            <div class="timeline-item" data-year="2021">
+                <div class="timeline-content">
+                    <h3>2021 - Year 7</h3>
+                    <img src="memories/2021/2021.jpg" alt="2021 memories" class="timeline-img">
+                </div>
+            </div>
+            <div class="timeline-item" data-year="2022">
+                <div class="timeline-content">
+                    <h3>2022 - Year 8</h3>
+                    <img src="memories/2022/2022.jpg" alt="2022 memories" class="timeline-img">
+                </div>
+            </div>
+            <div class="timeline-item" data-year="2023">
+                <div class="timeline-content">
+                    <h3>2023 - Year 9</h3>
+                    <img src="memories/2023/2023.jpg" alt="2023 memories" class="timeline-img">
+                </div>
+            </div>
+            <div class="timeline-item" data-year="2024">
+                <div class="timeline-content">
+                    <h3>2024 - Year 10</h3>
+                    <img src="memories/2024/2024.jpg" alt="2024 memories" class="timeline-img">
+                </div>
+            </div>
+            <div class="timeline-item" data-year="2025">
+                <div class="timeline-content">
+                    <h3>2025 - Year 11</h3>
+                    <img src="memories/2025/2025.jpg" alt="2025 memories" class="timeline-img">
+                </div>
+            </div>
+            
+            <div class="final-message">
+                <h2>Here's to celebrating your 11th birthday of us knowing each other</h2>
+                <p>11 and counting fr. happiest birthday kitty kat, love you always <3</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Confetti container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+    
+    <!-- Mute/Unmute Button -->
+    <div class="mute-button" id="muteButton">
+        <div class="speaker-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+        </div>
+        <span class="mute-text">Mute the song if you'd like</span>
+    </div>
+    
+    <!-- Watermark -->
+    <div class="watermark">with love, ray</div>
+    
+    <!-- Background music -->
+    <audio id="bgMusic" preload="auto">
+        <source src="bg music/HAECHAN 해찬 'Roll With Me'  TASTE Playlist (mp3cut.net).mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>
